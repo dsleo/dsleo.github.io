@@ -8,7 +8,7 @@ layout: default
 {%- if textes.size > 0 -%}
   <ul class="textes-list">
     {%- for texte in textes -%}
-      <li><a href="{{ texte.url | relative_url }}">{{ texte.title }}</a></li>
+      <li><a href="{% if texte.external_url %}{{ texte.external_url }}{% else %}{{ texte.url | relative_url }}{% endif %}">{{ texte.title }}</a></li>
     {%- endfor -%}
   </ul>
 {%- endif -%}
