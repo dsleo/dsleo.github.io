@@ -140,7 +140,8 @@ blockquote {
 }
 
 // Intro callout (e.g. for a post abstract)
-.abstract {
+.abstract,
+.colophon {
   position: relative;
   margin: 1.75rem 0 2.25rem;
   padding: 1.25rem 1rem 1rem;
@@ -149,7 +150,8 @@ blockquote {
   box-shadow: 4px 4px 0 0 black;
 }
 
-.abstract::before {
+.abstract::before,
+.colophon::before {
   content: "Abstract";
   position: absolute;
   top: -0.7rem;
@@ -161,12 +163,23 @@ blockquote {
   text-transform: uppercase;
 }
 
-.abstract p {
+.abstract p,
+.colophon p {
   margin: 0;
 }
 
-.abstract+* {
+.abstract+*,
+.colophon+* {
   margin-top: 2rem;
+}
+
+// Closing note, same box as the abstract
+.colophon {
+  margin-top: 2.5rem;
+}
+
+.colophon::before {
+  content: "Colophon";
 }
 
 // Small homepage visualization (inspired by the 404 page)
